@@ -1,0 +1,29 @@
+config_version: example-1
+updated_at: 2026-09-06
+source_of_truth: career-os
+roles:
+  primary: [Implementation Specialist, Customer Onboarding, AI Operations]
+  secondary: [Workflow Automation, Customer Success]
+  domains: [SaaS]
+hard_requirements:
+  fully_remote: true
+  mandatory_office_days: false
+  netherlands_or_eu_applicant_eligible: true
+  accepted_engagement_models: [direct_employment, EOR, contractor]
+  reject_us_only: true
+  official_apply_page_must_be_live: true
+location:
+  preferred: [worldwide, multi_country]
+  future_location_compatibility: []
+  reject: [onsite, hybrid]
+exclude_roles: [commission_only_sales]
+preferences:
+  experience_level: [entry, junior, mid]
+  employment_preference: [full_time, contractor]
+  salary_hard_floor: null
+application:
+  minimum_chatgpt_fit_score: null
+  maximum_new_jobs_per_notification: 2
+storage: {}
+integration_rules:
+  personal_criteria_may_not_be_hardcoded_in_mac_service: true

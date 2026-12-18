@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+/* Design tokens. One accent, warm neutrals, quiet surfaces; dark mode mirrors every token. */
+@theme {
+  --font-sans: "Geist Variable", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
+
+  --color-canvas: #f1f1f6;
+  --color-surface: #ffffff;
+  --color-subtle: #e8e8f0;
+  --color-line: #d9d9e4;
+  --color-ink: #111118;
+  --color-ink-2: #464659;
+  --color-ink-3: #75758c;
+  --color-accent: #4f46e5;
+  --color-accent-soft: #eef0ff;
+  --color-glow-1: rgb(99 102 241 / 0.16);
+  --color-glow-2: rgb(168 85 247 / 0.10);
+  --color-positive: #15803d;
+  --color-positive-soft: #ecfdf3;
+  --color-caution: #b45309;
+  --color-caution-soft: #fff7ed;
+  --color-negative: #b91c1c;
+  --color-negative-soft: #fef2f2;
+
+  --radius-card: 20px;
+  --radius-control: 12px;
+  --shadow-card: 0 0 0 1px rgb(18 18 40 / 0.08), 0 1px 2px rgb(18 18 40 / 0.06), 0 8px 24px -8px rgb(18 18 40 / 0.14);
+  --shadow-lift: 0 0 0 1px rgb(18 18 40 / 0.08), 0 14px 40px -10px rgb(49 46 129 / 0.38);
+
+  --text-display: 2.125rem;
+  --text-display--line-height: 2.5rem;
+  --text-display--letter-spacing: -0.03em;
+  --text-title: 1.375rem;
+  --text-title--line-height: 1.75rem;
+  --text-title--letter-spacing: -0.02em;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-canvas: #09090b;
+    --color-surface: #131317;
+    --color-subtle: #1c1c22;
+    --color-line: #26262e;
+    --color-ink: #f4f4f6;
+    --color-ink-2: #a3a3b2;
+    --color-ink-3: #6b6b7b;
+    --color-accent: #8b8cff;
+    --color-accent-soft: #1d1d3c;
+    --color-glow-1: rgb(79 70 229 / 0.22);
+    --color-glow-2: rgb(147 51 234 / 0.12);
+    --color-positive: #4ade80;
+    --color-positive-soft: #10231a;
+    --color-caution: #fbbf24;
+    --color-caution-soft: #2a1f0b;
+    --color-negative: #f87171;
+    --color-negative-soft: #2a1212;
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-canvas: #09090b;
+  --color-surface: #131317;
+  --color-subtle: #1c1c22;
+  --color-line: #26262e;
+  --color-ink: #f4f4f6;
+  --color-ink-2: #a3a3b2;
+  --color-ink-3: #6b6b7b;
+  --color-accent: #8b8cff;
+  --color-accent-soft: #1d1d3c;
+  --color-glow-1: rgb(79 70 229 / 0.22);
+  --color-glow-2: rgb(147 51 234 / 0.12);
+  --color-positive: #4ade80;
+  --color-positive-soft: #10231a;
+  --color-caution: #fbbf24;
+  --color-caution-soft: #2a1f0b;
+  --color-negative: #f87171;
+  --color-negative-soft: #2a1212;
+}
+
+html {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1, "cv11" 1;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  /* Transparent on purpose: html paints the canvas, so the glow below can sit between the two. */
+  background: transparent;
+}
+
+/* Atmosphere: a soft brand glow behind every page instead of a flat sheet. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 28rem at 15% -8%, var(--color-glow-1), transparent 70%),
+    radial-gradient(40rem 24rem at 95% 0%, var(--color-glow-2), transparent 70%);
+}
+
+/* As utilities (not plain classes) so responsive variants like md:bg-transparent can still override them. */
+@utility brand-gradient { background-image: linear-gradient(135deg, #1b1640 0%, #3d32d4 50%, #8b5cf6 100%); }
+@utility text-brand { background-image: linear-gradient(90deg, #6366f1, #a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@utility glass {
+  background-color: color-mix(in srgb, var(--color-surface) 95%, transparent);
+  backdrop-filter: saturate(1.8) blur(28px);
+  -webkit-backdrop-filter: saturate(1.8) blur(28px);
+}
+
+/* Dark mode drops shadows in favour of surface contrast. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 0 0 1px rgb(255 255 255 / 0.06), 0 8px 24px -8px rgb(0 0 0 / 0.6);
+    --shadow-lift: inset 0 1px 0 rgb(255 255 255 / 0.10), 0 0 0 1px rgb(255 255 255 / 0.08), 0 16px 48px -12px rgb(79 70 229 / 0.45);
+  }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* backwards, not both: a finished animation must not leave a transform, or fixed bars inside pin to the page. */
+.rise { animation: rise 260ms cubic-bezier(.2,.8,.2,1) backwards; }
+
+button, a { -webkit-tap-highlight-color: transparent; }
+
+/* A chosen theme (Dossier > Systeem or the sun/moon button) overrides the system; forms and scrollbars follow. */
+:root { color-scheme: light dark; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 0 0 1px rgb(255 255 255 / 0.06), 0 8px 24px -8px rgb(0 0 0 / 0.6);
+  --shadow-lift: inset 0 1px 0 rgb(255 255 255 / 0.10), 0 0 0 1px rgb(255 255 255 / 0.08), 0 16px 48px -12px rgb(79 70 229 / 0.45);
+}
+
+/* The peek slides up on a phone and in from the right on a desktop. */
+@keyframes peek-up { from { transform: translateY(24px); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes peek-left { from { transform: translateX(32px); opacity: 0 } to { transform: none; opacity: 1 } }
+.peek-in { animation: peek-up 220ms cubic-bezier(.2,.8,.2,1); }
+@media (min-width: 768px) { .peek-in { animation-name: peek-left; } }
+
+/* The board scrolls sideways: hidden on a phone (swipe), a slim visible bar on a desktop. */
+.lane-scroll { scrollbar-width: none; }
+.lane-scroll::-webkit-scrollbar { display: none; }
+@media (min-width: 768px) {
+  .lane-scroll { scrollbar-width: thin; scrollbar-color: var(--color-ink-3) transparent; }
+  .lane-scroll::-webkit-scrollbar { display: block; height: 8px; }
+  .lane-scroll::-webkit-scrollbar-thumb { background: var(--color-line); border-radius: 999px; }
+  .lane-scroll:hover::-webkit-scrollbar-thumb { background: var(--color-ink-3); }
+}
+
+/* Micro-interactions: everything you can press answers the pointer and the keyboard. */
+:where(button, a, [role="button"]):focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 999px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; } }
+
+/* One interaction language: anything pressable lifts on hover and gives on press; rows highlight. */
+@utility pressable {
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out, background-color 200ms, color 200ms;
+  &:hover { transform: translateY(-1px); box-shadow: var(--shadow-lift); }
+  &:active { transform: scale(0.98); }
+}
+@utility hoverable-row {
+  transition: background-color 150ms;
+  &:hover { background-color: color-mix(in srgb, var(--color-subtle) 70%, transparent); }
+  &:active { background-color: var(--color-subtle); }
+}

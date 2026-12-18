@@ -1,0 +1,73 @@
+<!doctype html><html lang="en" class=""><head><meta charset="utf-8"><title>Good evening</title><style>
+@font-face{font-family:Geist;src:url('../fonts/geist-latin-wght-normal.woff2') format('woff2');font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--font:Geist,ui-sans-serif,system-ui,sans-serif;--canvas:#f1f1f6;--surface:#fff;--subtle:#e8e8f0;--line:#d9d9e4;--ink:#111118;--ink2:#464659;--ink3:#75758c;--acc:#4f46e5;--accs:#eef0ff;
+--g1:rgb(99 102 241/.16);--g2:rgb(168 85 247/.10);--pos:#15803d;--poss:#ecfdf3;--cau:#b45309;--caus:#fff7ed;--neg:#b91c1c;
+--shadow:0 0 0 1px rgb(18 18 40/.08),0 1px 2px rgb(18 18 40/.06),0 8px 24px -8px rgb(18 18 40/.14);--col:#e9e9f1;--track:#e7e7ef}
+.dark{--canvas:#09090b;--surface:#131317;--subtle:#1c1c22;--line:#26262e;--ink:#f4f4f6;--ink2:#a3a3b2;--ink3:#6b6b7b;--acc:#8b8cff;--accs:#1d1d3c;
+--g1:rgb(79 70 229/.30);--g2:rgb(147 51 234/.18);--pos:#4ade80;--poss:#10231a;--cau:#fbbf24;--caus:#2a1f0b;--neg:#f87171;
+--shadow:0 0 0 1px rgb(255 255 255/.06);--col:#101014;--track:#222229}
+html,body{width:100%;height:100%;overflow:hidden}
+body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased;letter-spacing:-.005em;
+background:radial-gradient(60rem 28rem at 15% -8%,var(--g1),transparent 70%),radial-gradient(40rem 24rem at 95% 0%,var(--g2),transparent 70%),var(--canvas)}
+.app{display:grid;grid-template-columns:256px 1fr;width:1200px;height:750px;overflow:hidden}
+.side{border-right:1px solid var(--line);padding:22px 14px 16px;display:flex;flex-direction:column;height:750px}
+.dark .side{background:rgba(255,255,255,.01)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:620;font-size:17px;letter-spacing:-.02em;padding:0 8px;margin-bottom:34px}
+.brand .tg{margin-left:auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--surface);box-shadow:var(--shadow);color:var(--ink2)}
+.nav a{display:flex;align-items:center;gap:13px;height:45px;padding:0 14px;border-radius:15px;font-size:15px;font-weight:480;color:var(--ink2);margin-bottom:5px;position:relative}
+.nav a.on{background:var(--surface);color:var(--ink);font-weight:580;box-shadow:var(--shadow)}
+.dark .nav a.on{background:rgba(255,255,255,.07);box-shadow:none}
+.nav a.on:before{content:"";position:absolute;left:-14px;top:12px;bottom:12px;width:4px;border-radius:0 4px 4px 0;background:var(--acc)}
+.nav a .ic{color:var(--ink3)}.nav a.on .ic{color:var(--acc)}
+.sp{flex:1}
+.sys{background:var(--surface);box-shadow:var(--shadow);border-radius:20px;padding:15px 16px;font-size:12.5px;color:var(--ink3);line-height:1.5}
+.dark .sys{background:rgba(255,255,255,.05);box-shadow:none}
+.sys b{display:flex;align-items:center;gap:9px;color:var(--ink);font-size:14px;font-weight:580;margin-bottom:5px}
+.dg{width:8px;height:8px;border-radius:50%;background:#22c55e}
+.main{padding:36px 30px 0 38px;min-width:0;position:relative}
+.eye{font-size:14px;color:var(--ink3)}
+h1{font-size:34px;font-weight:620;letter-spacing:-.035em;line-height:1.15;margin-top:4px}
+.card{background:var(--surface);border-radius:22px;box-shadow:var(--shadow)}
+.dark .card{background:rgba(255,255,255,.04);box-shadow:0 0 0 1px rgba(255,255,255,.05)}
+.row{display:flex;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:7px;border-radius:99px;padding:7px 14px;font-size:13.5px;font-weight:550;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.av{width:36px;height:36px;border-radius:11px;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13.5px;flex:none;letter-spacing:.01em}
+.h2{font-size:18px;font-weight:620;letter-spacing:-.02em}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 20px;border-radius:99px;font-weight:600;font-size:14.5px;white-space:nowrap}
+.btn.bl{background:#fff;color:#111118}.btn.d{background:var(--ink);color:var(--surface)}.btn.o{box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
+.btn.s{height:34px;padding:0 14px;font-size:13px}
+svg text{font-family:var(--font)}
+.hero{background:linear-gradient(135deg,#1b1640 0%,#3d32d4 55%,#7c3aed 100%);color:#fff;border-radius:26px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(18rem 10rem at 100% 100%,rgba(255,255,255,.14),transparent 70%)}
+</style></head><body class=""><div class="app"><aside class="side"><div class="brand"><svg width="34" height="34" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#17130e"/><path d="M19.4 11.5 A7 7 0 1 0 19.4 20.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="23.4" cy="23.2" r="2.6" fill="#7c6cff"/></svg>Career OS<div class="tg"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></div></div><nav class="nav"><a class="on"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v4M5.6 7.6l2.8 2.8M18.4 7.6l-2.8 2.8M3 16h18M6 20h12M8 16a4 4 0 0 1 8 0"/></svg><span>Today</span></a><a class=""><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8.5 8v7M12 8v4M15.5 8v9"/></svg><span>Board</span></a><a class=""><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>Insights</span></a><a class=""><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M5.8 16c.6-1.5 1.8-2 3.2-2s2.6.5 3.2 2M14.5 10h3.5M14.5 14h3.5"/></svg><span>Profile</span></a></nav><div class="sp"></div><div class="sys"><b><span class="dg"></span>All systems running</b>Radar 3 hours ago · next at 08:00<div class="row" style="gap:7px;margin-top:9px;color:var(--ink3)"><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8z"/></svg>AI · screening on</div></div></aside><main class="main"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="eye">Thursday, December 17</div><h1>Good evening</h1></div></div>
+<div class="row" style="gap:10px;margin-top:14px"><span class="chip" style="background:var(--accs);color:var(--acc)"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8z"/></svg>5 new matches</span><span class="chip" style="background:var(--caus);color:var(--cau)"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>1 deadline this week</span><span class="chip" style="background:var(--surface);box-shadow:var(--shadow);color:var(--ink2)"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg>2 follow-ups</span></div>
+<div style="display:grid;grid-template-columns:1.45fr 1fr;gap:34px;margin-top:26px">
+ <div>
+  <div class="hero" style="padding:26px 28px;height:296px">
+   <div class="row" style="gap:12px"><span class="pill" style="background:rgba(255,255,255,.2);padding:6px 13px;font-size:13px">Finish</span><span style="font-size:13.5px;opacity:.75">Prepare</span></div>
+   <div class="row" style="gap:14px;margin-top:20px"><div class="av" style="background:#7c3aed;width:42px;height:42px;border-radius:13px;font-size:16px">NL</div><span style="font-size:16px;opacity:.9">Northwind Logistics</span></div>
+   <div style="font-size:26px;font-weight:640;letter-spacing:-.03em;margin-top:18px;max-width:420px;line-height:1.2">Operations Planner, Transport &amp; Warehousing</div>
+   <div class="row" style="gap:8px;margin-top:16px"><span class="pill" style="background:rgba(255,255,255,.18);font-size:13px;padding:6px 13px">5 days left</span><span class="pill" style="background:rgba(255,255,255,.18);font-size:13px;padding:6px 13px">15 min commute</span><span class="pill" style="background:rgba(255,255,255,.18);font-size:13px;padding:6px 13px">$62–78k</span></div>
+   <div style="margin-top:22px"><span class="btn bl">View <svg class="ic " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span></div>
+  </div>
+  <div class="h2" style="margin:24px 0 12px">From your inbox</div>
+  <div class="card" style="overflow:hidden">
+   <div class="row" style="gap:14px;padding:18px 20px;align-items:flex-start"><div class="av" style="background:#c2410c;width:46px;height:46px;border-radius:14px;font-size:17px">SS</div><div><b style="font-weight:600;font-size:16px">Declined by Summit Software?</b><div style="font-size:13.5px;color:var(--ink3);margin-top:3px">Summit Software may be moving forward with other candidates · yesterday</div>
+    <div class="row" style="gap:10px;margin-top:14px"><span class="btn d s"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Looks right</span><span class="btn o s"><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Dismiss</span></div></div></div>
+   <div class="row" style="gap:14px;padding:14px 20px;border-top:1px solid var(--line)"><div class="av" style="background:#be123c;width:46px;height:46px;border-radius:14px;font-size:17px">LS</div><div style="flex:1"><b style="font-weight:600;font-size:16px">Lakeside Systems</b><div style="font-size:13.5px;color:var(--ink3);margin-top:3px">Automatic: Interview · 5 hours ago</div></div><span class="btn o s" style="color:var(--ink2)"><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8 4.5 12.5 9 17M5 12.5h9a5 5 0 0 1 5 5"/></svg>Undo</span></div>
+  </div>
+ </div>
+ <div>
+  <div class="row" style="justify-content:space-between;margin-bottom:12px"><div class="h2">Progress</div><div class="row" style="gap:5px;color:var(--acc);font-size:14.5px;font-weight:600">Board <svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></div></div>
+  <div class="card" style="padding:18px 20px"><div class="row" style="justify-content:space-between"><div><div style="font-size:30px;font-weight:650;letter-spacing:-.03em">1</div><div class="row" style="gap:6px;font-size:13px;color:var(--ink2);margin-top:3px"><i style="width:7px;height:7px;border-radius:50%;background:#22c55e"></i>Ready</div></div><div><div style="font-size:30px;font-weight:650;letter-spacing:-.03em">1</div><div class="row" style="gap:6px;font-size:13px;color:var(--ink2);margin-top:3px"><i style="width:7px;height:7px;border-radius:50%;background:#818cf8"></i>Preparing</div></div><div><div style="font-size:30px;font-weight:650;letter-spacing:-.03em">3</div><div class="row" style="gap:6px;font-size:13px;color:var(--ink2);margin-top:3px"><i style="width:7px;height:7px;border-radius:50%;background:#8b5cf6"></i>Active</div></div><div><div style="font-size:30px;font-weight:650;letter-spacing:-.03em">8</div><div class="row" style="gap:6px;font-size:13px;color:var(--ink2);margin-top:3px"><i style="width:7px;height:7px;border-radius:50%;background:#8b8ba0"></i>Declined</div></div></div>
+   <div class="row" style="gap:3px;margin-top:16px;height:6px"><i style="flex:1;background:#22c55e;border-radius:9px;height:6px"></i><i style="flex:1;background:#818cf8;border-radius:9px;height:6px"></i><i style="flex:3;background:#8b5cf6;border-radius:9px;height:6px"></i><i style="flex:8;background:var(--ink3);opacity:.5;border-radius:9px;height:6px"></i></div></div>
+  <div class="h2" style="margin:28px 0 12px">Follow up</div>
+  <div class="card" style="overflow:hidden">
+   <div class="row" style="gap:14px;padding:16px 18px"><div class="av" style="background:#c2410c;width:44px;height:44px;border-radius:13px;font-size:16px">SS</div><div style="flex:1"><b style="font-weight:600;font-size:15.5px">Implementation Specialist</b><div style="font-size:13px;color:var(--ink3);margin-top:3px">Summit Software · Austin · hybrid</div></div><span class="pill" style="background:var(--caus);color:var(--cau);font-size:13px;padding:6px 11px">13 d</span></div>
+   <div class="row" style="gap:14px;padding:16px 18px;border-top:1px solid var(--line)"><div class="av" style="background:#0f766e;width:44px;height:44px;border-radius:13px;font-size:16px">HH</div><div style="flex:1"><b style="font-weight:600;font-size:15.5px">Process Coordinator</b><div style="font-size:13px;color:var(--ink3);margin-top:3px">Harbor Health · Portland</div></div><span class="pill" style="background:var(--caus);color:var(--cau);font-size:13px;padding:6px 11px">12 d</span></div>
+  </div>
+  <div class="row" style="gap:8px;justify-content:center;margin-top:22px;font-size:13px;color:var(--ink3)"><i class="dg"></i>All running · radar 3 hours ago</div>
+ </div>
+</div></main></div></body></html>

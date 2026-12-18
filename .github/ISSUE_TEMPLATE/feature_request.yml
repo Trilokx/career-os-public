@@ -1,0 +1,43 @@
+name: Feature request
+description: Suggest an improvement or new capability for Career OS.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. Keep examples in English and use fictional demo data. Never include real personal data or credentials.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is hard or missing today, and for whom?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behaviour you would like and any alternatives considered.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Radar and sources
+        - Core API and worker
+        - Web app
+        - AI and letters
+        - Gmail sync
+        - Documentation or assets
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or workarounds
+      description: Anything you already tried or considered.
+    validations:
+      required: false

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/Trilokx/career-os-public/security/advisories/new
+    about: Report vulnerabilities privately; do not open a public issue.
+  - name: Questions and setup help
+    url: https://github.com/Trilokx/career-os-public/blob/main/docs/development.md
+    about: Read the development and configuration docs before opening an issue.
