@@ -1,0 +1,44 @@
+{
+  "name": "Career OS",
+  "short_name": "Career",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "description": "Je loopbaan op één plek",
+  "id": "/",
+  "scope": "/",
+  "lang": "nl",
+  "shortcuts": [
+    {
+      "name": "Vandaag",
+      "url": "/#/"
+    },
+    {
+      "name": "Kansen",
+      "url": "/#/kansen"
+    },
+    {
+      "name": "Dossier",
+      "url": "/#/dossier/profiel"
+    }
+  ]
+}

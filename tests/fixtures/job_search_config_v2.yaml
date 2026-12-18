@@ -1,0 +1,100 @@
+config_version: 2.0
+updated_at: 2026-09-19
+source_of_truth: career-os
+roles:
+  primary: [Implementation Specialist, Customer Onboarding, AI Operations, Procescoördinator, Adviseur Digitale Dienstverlening]
+  secondary: [SaaS Operations, Product Operations, Business Process Specialist, Functioneel Beheerder]
+  domains: [SaaS, Fintech, GovTech]
+hard_requirements:
+  fully_remote: false
+  mandatory_office_days: false
+  netherlands_or_eu_applicant_eligible: true
+  accepted_engagement_models: [direct_employment, EOR, contractor]
+  reject_us_only: true
+  official_apply_page_must_be_live: true
+location:
+  preferred: [fully_remote, work_from_anywhere, multi_country, hybrid_0_1_day]
+  future_location_compatibility: [Singapore, Portugal]
+  reject: [fully_onsite, 3plus_days_week]
+  enforce_hybrid_policy: true
+  fully_remote_preferred: true
+  hybrid_allowed: true
+  ideal_max_office_days_per_week: 1
+  conditional_max_office_days_per_week: 2
+  reject_office_days_per_week_gte: 3
+exclude_roles: [commission_only_sales, generic_call_center, heavy_professional_software_engineering]
+preferences:
+  experience_level: [entry, junior, mid, attainable_stretch]
+  employment_preference: [full_time, contractor]
+  salary_hard_floor: 36000
+  salary_currency: EUR
+  salary_period: year
+  unknown_salary_discovery_allowed: true
+application:
+  minimum_chatgpt_fit_score: null
+  fit_score_usage: prioritization_only
+  maximum_new_jobs_per_notification: 2
+storage: {}
+integration_rules:
+  personal_criteria_may_not_be_hardcoded_in_mac_service: true
+career_strategy:
+  minimum_level: hbo_next_step
+  penalize_career_regression: true
+career_tracks:
+  tech_implementation:
+    weight: 0.40
+    titles: [Implementation Specialist, Implementation Consultant, Customer Onboarding Specialist, Technical Onboarding, Customer Operations Specialist, SaaS Operations, Product Operations, AI Operations, Automation Specialist, Technical Customer Success]
+    query_families: [implementation specialist, implementation consultant, customer onboarding, technical onboarding, saas operations, ai operations, workflow automation, technical customer success]
+  digital_process_business_ops:
+    weight: 0.35
+    titles: [Procescoördinator, Procesadviseur, Business Process Specialist, Junior Business Analyst, Operations Analyst, Projectcoördinator, Functioneel Beheerder, Continuous Improvement Coordinator]
+    query_families: [procescoordinator, procesadviseur, business process specialist, junior business analyst, operations analyst, digital operations, project coordinator, functioneel beheerder]
+  public_sector_digital_process:
+    weight: 0.25
+    titles: [Adviseur Dienstverlening, Adviseur Digitale Dienstverlening, Procesregisseur, Informatiemanagement, Functioneel Applicatiebeheerder, Kwaliteitsadviseur Dienstverlening]
+    query_families: [adviseur dienstverlening, digitale dienstverlening, procesadviseur gemeente, functioneel beheer gemeente, informatievoorziening overheid, digital government]
+career_level:
+  reject_below_target: true
+  allow_target_hbo: true
+  allow_stretch_hbo: true
+  reject_too_senior: true
+  below_target_signals: [administratief medewerker, medewerker burgerzaken, baliemedewerker, callcenter medewerker, operations administrator, data entry]
+  stretch_signals: [medior, complexe casussen, procesverbetering, stakeholder management]
+  too_senior_signals: [head of, director, vice president, vp, chief]
+netherlands_focus:
+  primary_regions: [Voorbeeldstad, Voorbeeldmeer, Havenstad]
+  secondary_regions: [Utrecht, Amsterdam]
+  commute_burden_weight: 1.0
+international:
+  remote_from_netherlands: true
+  remote_eu: true
+  remote_global: true
+target_region:
+  enabled: true
+  name: Singapore
+  country_codes: [SG]
+  location_terms: [singapore]
+  nationals_only_terms: [singapore citizens only]
+  indeed_country: singapore
+  board_location: Singapore
+  boards: [indeed, linkedin]
+  currency: SGD
+  salary_floor_month: 5000
+  strategic_preference: high
+  remote_from_netherlands_preferred: true
+  future_relocation_optional: true
+  industries: [AI, SaaS, fintech, payments, trading technology, digital transformation, GovTech, smart city, consulting]
+  search_queries: [Singapore implementation specialist, Singapore customer onboarding, Singapore SaaS operations, Singapore AI operations, Singapore digital transformation, Singapore business analyst, Singapore process improvement, Singapore GovTech, Singapore remote Europe jobs]
+candidate_profile:
+  positioning: Fictional example candidate (Noor Bakker) - logistics planning professional with warehouse-operations and team-lead experience plus self-built spreadsheet and Python tooling.
+  professional_experience_summary:
+    - planning and team leadership at a fictional distribution centre (rosters, inbound/outbound flow and stock accuracy)
+    - process documentation, safety procedures, work instructions and KPI reporting
+    - MBO-4 logistics qualification (fictional)
+  project_evidence_summary:
+    - workflow automation and scanner/stock-list integrations
+    - onboarding colleagues onto a new warehouse management system
+    - Python, SQL basics and spreadsheets
+  do_not_claim:
+    - personal project work as paid employment years
+    - customers, revenue, production reliability or team leadership without fresh evidence
