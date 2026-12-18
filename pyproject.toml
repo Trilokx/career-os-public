@@ -12,8 +12,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-career = ["psycopg[binary]==3.3.6"]
-app = ["fastapi>=0.115", "uvicorn>=0.30", "psycopg[binary,pool]==3.3.6", "anthropic>=1.0", "google-auth>=2.30", "google-auth-oauthlib>=1.2"]
+career = ["psycopg[binary]==3.3.10"]
+app = ["fastapi>=0.115", "uvicorn>=0.30", "psycopg[binary,pool]==3.3.10", "anthropic>=1.0", "google-auth>=2.30", "google-auth-oauthlib>=1.2"]
 boards = ["python-jobspy>=1.1"]
 dev = ["pytest>=8", "pytest-httpx>=0.30"]
 
