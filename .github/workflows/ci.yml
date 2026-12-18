@@ -1,0 +1,75 @@
+name: CI
+
+permissions:
+  contents: read
+
+on:
+  # main and pull requests only: work in progress is tested on the server before it reaches main.
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      CI: "1"
+      COS_TEST_ADMIN_DSN: postgresql://postgres:postgres@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: pip install -e '.[dev,career,app]'
+      - name: Test
+        run: python -m pytest -q
+      - name: Demo (simulated, offline)
+        env:
+          COS_ADMIN_DATABASE_URL: ${{ env.COS_TEST_ADMIN_DSN }}
+        run: python examples/demo.py > /dev/null
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+  privacy:
+    # Tracked files only: no personal paths, real-looking e-mail addresses, key shapes or private repo names.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python scripts/privacy_scan.py
+
+  secrets:
+    # Fails the build when a key, token or password is committed anywhere in the history.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks
+        run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.24.3 detect --source /repo --redact --verbose --exit-code 1
